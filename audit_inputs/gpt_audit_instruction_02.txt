@@ -1,0 +1,169 @@
+卷猫先生，我重新看了你上传的 R45-R47 包，并和历史字段线对照了一遍。结论比刚才更明确：
+
+```text
+R45-R47：作为“旧编辑卡片桥接”可以保留。
+但它不是“历史字段恢复”。
+当前真正的问题是：页面、编辑弹窗、模型补丁链都没有统一回到历史 canonical field_key。
+```
+
+我整理了两个文件：
+
+* [字段重接审查摘要](sandbox:/mnt/data/1013R_R45_R47_field_rebind_audit.md)
+* [字段差异 JSON](sandbox:/mnt/data/1013R_R45_R47_field_rebind_diff.json)
+
+---
+
+## 1. 这包实际做了什么
+
+你上传的包里，R45-R47 的核心目标是：
+
+```text
+把模型生成候选，从新建蓝色候选卡，
+改接到已有“修改前 / 修改后 / 小教建议”编辑卡。
+```
+
+这个方向是对的。包里能看到：
+
+```text
+artifacts/prep_room_page_copy_binds_unified_package_1013R_R21_CURRENT.html
+source_refs/prep_room_in_page_model_quality_loop_1013R_R45_R47.py
+source_refs/prep_room_lesson_reasoning_contract_1013E.py
+source_refs/prep_room_single_lesson_viewmodel_1013R_R10.py
+source_refs/prep_room_unified_viewmodel_1013R_R15.py
+```
+
+但它的问题也很明显：
+
+```text
+它解决的是“候选怎么进旧编辑卡”，
+不是“旧字段底座怎么恢复”。
+```
+
+所以它不该被当成新的字段权威。
+
+---
+
+## 2. 和历史字段对比后的主要差异
+
+历史上更应该作为当前字段权威的是 **1013I_R6N_R9A**。它明确有教师可见字段，并且每个字段都有：
+
+```text
+field_key
+teacher_label
+source_candidates
+missing_material_actions
+render_layer
+backend_reuse_target
+single_lesson_inheritance_target
+write_policy
+```
+
+例如 `unit_basic_info` 明确对应“单元信息”，并有 `backend_reuse_target` 和 `single_lesson_inheritance_target`；`curriculum_basis / core_literacy_goals / student_starting_point / unit_questions / knowledge_and_skills / performance_task` 等也是同一套 canonical 字段。
+
+后半部分还能看到 `lesson_task_chain / assessment_evidence / skills_materials_scaffolds / material_requests`，其中“材料与支架”还有 `field_key_alias=materials_and_scaffolds`，`material_requests` 是“资料补充”，写策略是 `action_prompt_only_no_write`。
+
+---
+
+## 3. 当前 R45-R47 包里字段对照结果
+
+| 历史 canonical 字段              |  教师标签 | 当前渲染状态                          | 当前编辑状态                      | 判断                       |
+| ---------------------------- | ----: | ------------------------------- | --------------------------- | ------------------------ |
+| `unit_basic_info`            |  单元信息 | 缺 canonical 渲染 chunk            | 有 `unit_info`               | **要重接**                  |
+| `curriculum_basis`           |  课标依据 | 已接                              | 已接                          | 保留                       |
+| `core_literacy_goals`        |  核心素养 | 已接                              | `core_literacy` 短 id        | **alias 回 canonical**    |
+| `student_starting_point`     |  学生起点 | 已接                              | `student_start` 短 id        | **alias 回 canonical**    |
+| `unit_questions`             |  单元问题 | 已接                              | 已接                          | 保留                       |
+| `knowledge_and_skills`       | 知识与技能 | 已接                              | `knowledge_skills` 短 id     | **alias 回 canonical**    |
+| `performance_task`           |  表现任务 | 已接                              | 已接                          | 保留                       |
+| `learning_progression`       |  学习推进 | 已接                              | 已接                          | 保留                       |
+| `lesson_task_chain`          | 课时任务链 | 已接                              | `lesson_chain` 短 id         | **alias 回 canonical**    |
+| `assessment_evidence`        |  评价证据 | 已接                              | 已接                          | 保留                       |
+| `skills_materials_scaffolds` | 材料与支架 | `materials_and_scaffolds` alias | `materials_scaffolds` alias | **统一 canonical + alias** |
+| `material_requests`          |  资料补充 | 缺失                              | 缺失                          | **必须恢复**                 |
+
+关键断点是这两个：
+
+```text
+unit_basic_info：页面有“单元信息”，但没有按 canonical field_key 接回。
+material_requests：当前渲染和编辑都缺。
+```
+
+这说明你的直觉是对的：**不是所有字段都丢了，而是字段权威断了。**
+
+---
+
+## 4. 0956 不是页面字段，但它必须回来做字段治理
+
+0956 的价值不是“直接把 18 个字段全塞回页面”，而是字段治理规则。0956C 里字段方案处于 `review_pending`，并要求教师审核、管理员发布审核、Agent patch 需要人工审核。
+
+0956B schema 规定每个字段必须有 `field_id / field_key / label / teacher_label / field_purpose / source_policy / review_required / generation_allowed / evidence_policy / edit_policy / risk_level` 等属性。
+
+0956 里原来的 18 个字段，例如 `student_context / unit_theme / big_idea / essential_question / unit_learning_goal / performance_task / task_assessment_points / learning_stage` 等，应作为 legacy alias 和治理来源，而不是直接覆盖 R9A 的 12 个教师可见字段。
+
+---
+
+## 5. 需不需要回退？
+
+我的判断：
+
+```text
+不整体回退。
+R45-R47 可以保留，但必须 HOLD，不能继续往“新生成底座链”扩。
+下一步应做字段账本恢复与当前页面重接。
+```
+
+原因：
+
+1. 当前 R21/R25-R29/R45-R47 已经有价值：四级框架、当前页、副本、旧编辑卡桥接都可以保留。
+2. 真正的问题不是页面坏了，而是字段 canonical key 没有贯通。
+3. 如果整页回退，会损失新开发的四级框架和编辑桥接。
+4. 如果不重接字段，继续往后推会继续生成新的“局部底座”，字段会越来越乱。
+
+这也符合 R25-R30 审核库里原本的边界：当前目标不是另做漂亮静态页，而是把已有页面和底座按四级框架接起来；允许在当前 R21 页面副本里轻连接、加标记、把工具入口映射到内容渲染区，但禁止另开孤立静态页、改 R36、接 provider/model/runtime、写库/飞书/记忆。
+
+---
+
+## 6. 现在给 Codex 的判断口径
+
+```text
+R45-R47 = PASS_AS_EDIT_CARD_BRIDGE
+R45-R47 = HOLD_AS_FIELD_RECOVERY
+DO_NOT_ROLLBACK_PAGE=true
+DO_NOT_CREATE_NEW_PAGE=true
+DO_NOT_TREAT_R45_R47_AS_FIELD_STANDARD=true
+NEXT_REQUIRED_STAGE=FIELD_LEDGER_RECOVERY_AND_PAGE_REBIND
+```
+
+下一步不要继续让它“生成底座链”。要明确派：
+
+```text
+1013R_R48_FIELD_LEDGER_RECOVERY_AND_PAGE_REBIND
+```
+
+要求它做四件事：
+
+```text
+1. 以 1013I_R6N_R9A 的 12 个教师可见字段为 canonical source。
+2. 以 0956 的 18 个字段作为 legacy alias / field governance。
+3. 把当前 R21 页面、R6P 编辑数据、R45-R47 field_patch_candidates 全部重新挂 canonical field_key。
+4. 输出 missing / alias / orphan_ui / rebind 清单。
+```
+
+最关键的 validator：
+
+```text
+PASS 条件：
+- 12 个 canonical 字段全部进入 recovered_field_ledger。
+- 0956 的 18 个 legacy 字段全部有 alias / merge / archive 归属。
+- 当前页面所有编辑项都有 canonical_field_key 或 explicit_alias_of。
+- R45-R47 的 field_patch_candidates 增加 canonical_field_key / target_field_key。
+- material_requests 被恢复为资料补充提示，不写正式课包。
+```
+
+最终判断：
+
+```text
+不用回退页面。
+要回退的是“字段权威”。
+也就是：页面保留，字段重接，R45-R47 只能当编辑桥，不准当字段底座。
+```

@@ -1,0 +1,451 @@
+卷猫先生，结论先放前面：
+
+```text
+不建议整页回退。
+建议保留当前 R21 / R25-R29 / R45-R47 的页面与四级框架成果，
+但必须马上做一次“历史字段账本恢复 + 当前页面重接”。
+```
+
+你的判断是对的：**不是回到旧页面，而是把旧字段骨架找回来，重新接到当前页面和编辑弹窗上。**
+
+---
+
+## 1. 我现在能确认的证据范围
+
+我能直接核到三类审核线：
+
+1. **0956 字段开放定义线**
+   这是早期“字段定义 / 字段治理 / 字段权限”的源头。0956 明确不是完整源码仓库，而是独立 review 区；它的任务是把字段从封闭配置，变成可登记、可审核、可扩展的开放字段方案。([GitHub][1])
+
+2. **1013I_R6N_R9 / R9A / R6O 大单元字段线**
+   这条更关键。它已经把教师可见字段压成了 **12 个大单元字段**，并且有后端复用映射、页面渲染 fixture、字段标签消歧。([GitHub][2])
+
+3. **1013R_R25-R30 四级框架线**
+   GitHub 审核库里能看到：当前 surface 是 R21 页面副本，下一步是 R30 做“渲染表面连接 / 工具视觉整理”；目标不是新做漂亮静态页，而是把已有页面和底座按四级框架接起来。
+
+你刚贴的 **R45-R47 本地 D 盘审核包**，我不能直接打开里面文件；所以我对 R45-R47 的判断只能基于你贴出的说明：它看起来是在找旧编辑卡片、接旧编辑弹窗、做字段补丁验证。这个方向是对的，但它还不能自动等于“历史字段已恢复”。
+
+---
+
+## 2. 现在真正丢的不是字段文件，而是“字段权威”
+
+你的问题不是：
+
+```text
+字段文件完全没了
+```
+
+更准确是：
+
+```text
+旧字段体系没有被当前页面链路继续当成 source of truth。
+```
+
+也就是说，字段可能还在历史审核包、旧 fixture、旧 schema、旧 mapping 里，但当前页面迭代重心变成了：
+
+```text
+页面副本
+四级框架
+空间注册表
+工具注册表
+编辑卡片桥接
+```
+
+而不是：
+
+```text
+字段 key
+字段对象
+字段来源
+字段渲染位
+字段编辑入口
+字段确认门
+字段回填目标
+```
+
+这就会导致你看到的现象：
+
+```text
+页面还在变复杂
+工具也在增加
+但是以前开发过的备课字段、对象字段、底座字段没有自然跟上
+```
+
+---
+
+## 3. 历史字段有两层，不能只找 0956
+
+### A. 0956：早期 18 个字段，是“字段开放原型”
+
+0956C 里有一组 18 个默认字段：
+
+```text
+student_context
+unit_theme
+big_idea
+essential_question
+unit_learning_goal
+performance_task
+task_assessment_points
+learning_stage
+learning_task
+guiding_question
+learning_activity
+learning_assessment
+context_scaffold
+task_scaffold
+resource_scaffold
+strategy_scaffold
+learning_sheet
+assessment_scaffold
+```
+
+这组字段很重要，因为它代表早期对“大单元 / 学习任务 / 支架 / 评价”的完整拆分。([GitHub][3])
+
+但 0956 的重点不是页面渲染，而是字段治理。它的字段定义里有：
+
+```text
+field_id
+field_key
+label
+teacher_label
+field_purpose
+required
+source_policy
+review_required
+generation_allowed
+evidence_policy
+edit_policy
+risk_level
+```
+
+也就是说，0956 更像是**字段制度层**，不是最终页面字段层。([GitHub][4])
+
+---
+
+### B. 1013I_R6N_R9A：这才是当前最应该找回的字段底座
+
+后面你们已经把字段收敛成了 **12 个教师可见大单元字段**：
+
+| field_key                 | 教师可见名称 |
+| ------------------------- | ------ |
+| `unit_basic_info`         | 单元信息   |
+| `curriculum_basis`        | 课标依据   |
+| `core_literacy_goals`     | 核心素养   |
+| `student_starting_point`  | 学生起点   |
+| `unit_questions`          | 单元问题   |
+| `knowledge_and_skills`    | 知识与技能  |
+| `performance_task`        | 表现任务   |
+| `learning_progression`    | 学习推进   |
+| `lesson_task_chain`       | 课时任务链  |
+| `assessment_evidence`     | 评价证据   |
+| `materials_and_scaffolds` | 材料与支架  |
+| `material_requests`       | 资料补充   |
+
+这里尤其要注意：R9A 已经把原来的“技能与支架”改成了 **“材料与支架”**，就是为了避免它和“知识与技能”混淆。([GitHub][5])
+
+这 12 个字段不是随便的 UI 文案。R6N_R9 里已经有：
+
+```text
+source_candidates
+missing_material_actions
+render_layer
+backend_reuse_target
+single_lesson_inheritance_target
+write_policy
+```
+
+所以它更接近你现在要找的“字段底座”。([GitHub][2])
+
+---
+
+## 4. 当前 R25-R29 和历史字段的差异
+
+| 对比项  | 历史字段线                      | 当前 R25-R29 / R45-R47 线      | 差异判断                |
+| ---- | -------------------------- | --------------------------- | ------------------- |
+| 核心对象 | 大单元字段、课时字段、教学对象            | 页面副本、四级框架、空间、工具、编辑卡片        | 当前偏“结构框架”，历史偏“内容对象” |
+| 字段权威 | 0956 / 1013I_R6N_R9A / R6O | R21 页面副本 + R25-R29 registry | 当前 registry 不是字段权威  |
+| 页面目标 | 把字段渲染给教师看                  | 把四级框架映射到当前页                 | 两者需要桥接，不该互相替代       |
+| 编辑入口 | 字段对应编辑 / 确认 / 回填           | 旧编辑弹窗桥接、蓝卡纠偏                | 编辑桥接不能脱离 field_key  |
+| 最大风险 | 字段过多、教师看不懂                 | 页面越做越像新静态页                  | 需要字段账本约束页面迭代        |
+
+R25-R30 审核库自己的 README 其实也已经指出了风险：要判断当前页面是否退化成普通静态页、普通教案页或聊天框，并检查工具框架、各室框架、内容渲染框架之间是否断裂。
+
+---
+
+## 5. 是否需要回退？
+
+我的判断：
+
+```text
+不回退页面。
+不回退 R25-R29。
+不废掉 R45-R47。
+但要回退“字段权威的位置”。
+```
+
+具体说：
+
+### 不该回退的部分
+
+```text
+R21 页面副本
+R25 四级框架实现映射
+R26 页面四级标记
+R27 小教意图四级路由
+R28 各室工作空间注册表
+R29 工具框架注册表
+R45-R47 旧编辑卡片桥接尝试
+```
+
+这些东西是新的产品结构资产。直接回退会损失现在已经建立起来的四级框架。
+
+### 必须纠正的部分
+
+```text
+不能让 R25-R29 / R45-R47 变成新的字段底座。
+```
+
+它们只能是：
+
+```text
+页面框架层
+工具框架层
+编辑交互层
+```
+
+真正的字段底座应该恢复为：
+
+```text
+1013I_R6N_R9A 的 12 个教师可见字段
++
+0956 的字段治理属性
++
+1013I_R6O 的页面渲染映射
+```
+
+R25-R30 审核库里也明确写了当前边界：不要另开孤立静态页、不要改 R36、不要接 model/provider/runtime、不要 formal apply、不要写库/飞书/记忆；允许的是在当前 R21 页面副本生成器内继续轻连接、加 `data-shiwei-*` 标记、把工具入口静态映射到内容渲染区。
+
+---
+
+## 6. 现在应该补一个“字段账本恢复重接”阶段
+
+我建议下一步不要叫普通 R30，也不要继续叫“生成底座链”。建议命名为：
+
+```text
+R48_FIELD_LEDGER_RECOVERY_AND_PAGE_REBIND
+```
+
+或者如果要接在 R30 后面：
+
+```text
+R30B_FIELD_LEDGER_REBIND_TO_CURRENT_R21_R45_R47
+```
+
+目标很明确：
+
+```text
+把历史字段找回来，建立字段账本；
+再把字段账本重新绑定到当前 R21 页面、R45-R47 编辑卡片、R28/R29 工具框架。
+```
+
+---
+
+## 7. 这次重接要产出什么
+
+至少要有 5 个产物：
+
+```text
+1. prep_room_recovered_field_ledger_1013R_R48.json
+2. prep_room_current_page_field_diff_1013R_R48.json
+3. prep_room_field_to_edit_card_bridge_1013R_R48.json
+4. prep_room_field_to_tool_intent_bridge_1013R_R48.json
+5. prep_room_field_rebind_decision_report_1013R_R48.md
+```
+
+每个字段都要有一行账本：
+
+```json
+{
+  "field_key": "student_starting_point",
+  "canonical_label": "学生起点",
+  "legacy_aliases": ["student_context", "学情依据"],
+  "source_stage": "1013I_R6N_R9A",
+  "governance_source": "0956",
+  "backend_targets": [],
+  "render_slot": null,
+  "edit_card_binding": null,
+  "current_page_status": "missing_or_unbound",
+  "action": "rebind"
+}
+```
+
+重点是 `current_page_status`：
+
+```text
+rendered          当前页面已显示，且 field_key 对得上
+unbound           页面有卡片，但没有绑定历史 field_key
+missing           历史字段在，当前页没显示
+renamed           页面文案变了，但语义对应
+orphan_ui         当前页面有 UI，但历史字段账本没有对应项
+archive_candidate 历史字段已被合并，不再单独显示
+```
+
+---
+
+## 8. 0956 的 18 字段与 R9A 的 12 字段怎么对齐
+
+可以先按这个方向做初步合并，不要强行一一对应：
+
+| 0956 旧字段                 | 建议接入 R9A 字段                                       | 说明                        |
+| ------------------------ | ------------------------------------------------- | ------------------------- |
+| `student_context`        | `student_starting_point`                          | 学情 / 学生起点                 |
+| `unit_theme`             | `unit_basic_info`                                 | 单元主题进入单元信息                |
+| `big_idea`               | `unit_questions` / `core_literacy_goals`          | 大概念不能删除，可作为单元问题或核心素养的内层字段 |
+| `essential_question`     | `unit_questions`                                  | 基本问题进入单元问题                |
+| `unit_learning_goal`     | `core_literacy_goals` / `knowledge_and_skills`    | 学习目标拆到素养与知识技能             |
+| `performance_task`       | `performance_task`                                | 直接保留                      |
+| `task_assessment_points` | `assessment_evidence`                             | 评价点进入评价证据                 |
+| `learning_stage`         | `learning_progression`                            | 学习阶段进入学习推进                |
+| `learning_task`          | `lesson_task_chain`                               | 学习任务进入课时任务链               |
+| `guiding_question`       | `unit_questions` / `lesson_task_chain`            | 可作为问题链                    |
+| `learning_activity`      | `lesson_task_chain`                               | 活动进入课时链                   |
+| `learning_assessment`    | `assessment_evidence`                             | 学习评价进入评价证据                |
+| `context_scaffold`       | `materials_and_scaffolds`                         | 情境支架                      |
+| `task_scaffold`          | `materials_and_scaffolds`                         | 任务支架                      |
+| `resource_scaffold`      | `materials_and_scaffolds`                         | 资源支架                      |
+| `strategy_scaffold`      | `materials_and_scaffolds`                         | 策略支架                      |
+| `learning_sheet`         | `materials_and_scaffolds` / `material_requests`   | 学习单既是支架，也是资料需求            |
+| `assessment_scaffold`    | `assessment_evidence` / `materials_and_scaffolds` | 评价支架双归属                   |
+
+这里的关键原则是：
+
+```text
+0956 的字段不要直接全部搬回页面；
+要作为 R9A 12 字段的 legacy alias / inner slot / evidence source。
+```
+
+---
+
+## 9. 给 Codex 的任务口径
+
+你可以直接丢给 Codex：
+
+```text
+任务名：
+1013R_R48_FIELD_LEDGER_RECOVERY_AND_PAGE_REBIND
+
+目标：
+不要回退当前页面，不要新开静态页，不要接 model/provider/runtime。
+本轮只做历史字段账本恢复，并把历史字段重新绑定到当前 R21/R45-R47 页面和编辑卡片桥接上。
+
+必须读取的历史字段来源，按优先级：
+1. 1013I_R6N_R9A big_unit_teacher_visible_field_model / backend mapping
+   作为当前教师可见字段 canonical source。
+2. 1013I_R6O big_unit_field_render_manifest / rendered sample
+   作为历史页面渲染映射来源。
+3. 0956B/0956C/0956G field scheme / schema / fixture
+   作为字段治理、legacy aliases、source_policy、review_policy、evidence_policy 来源。
+4. 073B / 0916 / 0928 相关 field registry / object spine / extraction mapping
+   若本地存在，只作为深层字段发现和对象骨架参考，不直接覆盖 R9A。
+5. 当前 1013R_R21 页面副本、R25-R29 四级框架、R45-R47 existing edit card bridge
+   作为当前页面与编辑入口绑定目标。
+
+输出：
+1. prep_room_recovered_field_ledger_1013R_R48.json
+2. prep_room_current_page_field_diff_1013R_R48.json
+3. prep_room_field_to_edit_card_bridge_1013R_R48.json
+4. prep_room_field_to_tool_intent_bridge_1013R_R48.json
+5. prep_room_field_rebind_decision_report_1013R_R48.md
+6. validate_1013R_R48_field_ledger_rebind.py
+
+字段账本每一行必须包含：
+field_key
+canonical_label
+legacy_aliases
+source_stage
+governance_source
+source_candidates
+backend_targets
+single_lesson_inheritance_targets
+render_slot
+edit_card_binding
+tool_intent_binding
+current_page_status
+action
+
+current_page_status 只能使用：
+rendered
+unbound
+missing
+renamed
+orphan_ui
+archive_candidate
+
+action 只能使用：
+keep
+rebind
+alias
+split
+merge
+archive
+needs_teacher_review
+
+硬边界：
+- 不回退 R21 页面
+- 不新开孤立静态页
+- 不改 R36
+- 不接 provider/model/runtime
+- 不写数据库/飞书/记忆
+- 不 formal apply
+- 不把 R25-R29 registry 当字段标准
+- 不把 R45-R47 edit card bridge 当字段标准
+- 当前页面中没有 field_key 的 UI 一律标记为 orphan_ui，不得自动升格为字段
+
+PASS 条件：
+1. 12 个 R9A canonical teacher-visible fields 全部进入 recovered_field_ledger。
+2. 0956 的 18 个 legacy fields 全部被映射为 alias / inner slot / archive_candidate，不得丢失。
+3. 当前 R21/R45-R47 页面中所有备课内容卡片必须有 current_page_status。
+4. 所有编辑卡片必须绑定 field_key；无法绑定的标为 orphan_ui。
+5. validator 输出 PASS，并列出 missing/unbound/orphan_ui 清单。
+```
+
+---
+
+## 10. 你现在应该怎么判断这轮结果
+
+这轮 Codex 如果继续往前推，不能再只看：
+
+```text
+PASS: 页面 smoke
+PASS: registry
+PASS: fixture
+PASS: 编辑弹窗能打开
+```
+
+必须看它有没有给出这三张表：
+
+```text
+历史字段表
+当前页面字段差异表
+字段到编辑卡片绑定表
+```
+
+没有这三张表，就说明它还是在做“页面链 / 工具链 / 生成链”，不是在恢复你的备课本字段底座。
+
+我的最终判断是：
+
+```text
+不回退。
+立刻止住“新底座自我增殖”。
+以 1013I_R6N_R9A 的 12 字段为当前字段权威，
+以 0956 的 18 字段为历史语义和治理来源，
+以当前 R21/R45-R47 页面为承载面，
+做一次字段账本恢复与重接。
+```
+
+[1]: https://github.com/ROLLcatCLUB/xiaobei-0956-field-scheme-open-definition-v0-review "GitHub - ROLLcatCLUB/xiaobei-0956-field-scheme-open-definition-v0-review · GitHub"
+[2]: https://raw.githubusercontent.com/ROLLcatCLUB/prep-room-render-canvas-deepen-v1-preview/main/1013I_R6N_R9_big_unit_design_field_model/big_unit_teacher_visible_field_model_1013I_R6N_R9.json "raw.githubusercontent.com"
+[3]: https://raw.githubusercontent.com/ROLLcatCLUB/xiaobei-0956-field-scheme-open-definition-v0-review/master/samples/field_scheme_0956C/art_unit_brief_default_fixture_0956C.json "raw.githubusercontent.com"
+[4]: https://raw.githubusercontent.com/ROLLcatCLUB/xiaobei-0956-field-scheme-open-definition-v0-review/master/docs/foundation/field_scheme_schema_0956B.json "raw.githubusercontent.com"
+[5]: https://raw.githubusercontent.com/ROLLcatCLUB/prep-room-render-canvas-deepen-v1-preview/main/1013I_R6N_R9A_field_label_disambiguation_before_runtime_schema/big_unit_teacher_visible_field_model_1013I_R6N_R9A.json "raw.githubusercontent.com"

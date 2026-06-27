@@ -1,0 +1,551 @@
+{
+  "preview_stage_id": "0956F_FIELD_SCHEME_REVIEW_WORKSPACE_READONLY_PREVIEW_APPLY",
+  "preview_type": "field_scheme_review_workspace_readonly_preview",
+  "source_contract": "docs/foundation/field_scheme_review_workspace_contract_0956E.json",
+  "source_fixture": "samples/field_scheme_0956C/art_unit_brief_default_fixture_0956C.json",
+  "viewmodel_schema_file": "docs/foundation/field_scheme_review_workspace_viewmodel_schema_0956E.json",
+  "viewmodel_payload": {
+    "schema_version": "field_scheme_review_workspace_viewmodel_0956E.v0",
+    "stage_id": "0956E_FIELD_SCHEME_REVIEW_WORKSPACE_CONTRACT",
+    "workspace_type": "field_scheme_review_workspace",
+    "source_scheme": {
+      "scheme_id": "art_unit_brief_default_scheme_v1",
+      "scheme_name": "美术大单元概要默认字段方案候选",
+      "scheme_type": "fixture_scheme",
+      "scheme_status": "review_pending",
+      "subject_scope": [
+        "art"
+      ],
+      "grade_scope": [
+        "primary"
+      ],
+      "output_type": "unit_brief",
+      "active": false
+    },
+    "field_rows": [
+      {
+        "field_id": "fld_student_context",
+        "field_key": "student_context",
+        "label": "学情分析",
+        "teacher_label": "学生现在什么基础",
+        "field_order": 1,
+        "required": true,
+        "source_policy": "teacher_confirm_or_agent_draft",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "review_pending"
+      },
+      {
+        "field_id": "fld_unit_theme",
+        "field_key": "unit_theme",
+        "label": "单元主题",
+        "teacher_label": "这个单元围绕什么学",
+        "field_order": 2,
+        "required": true,
+        "source_policy": "teacher_confirm_or_agent_draft",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "review_pending"
+      },
+      {
+        "field_id": "fld_big_idea",
+        "field_key": "big_idea",
+        "label": "大观念",
+        "teacher_label": "这个单元最终想让学生明白什么",
+        "field_order": 3,
+        "required": true,
+        "source_policy": "teacher_confirm_or_agent_draft",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "review_pending"
+      },
+      {
+        "field_id": "fld_essential_question",
+        "field_key": "essential_question",
+        "label": "基本问题",
+        "teacher_label": "用什么大问题带着学生学",
+        "field_order": 4,
+        "required": true,
+        "source_policy": "teacher_confirm_or_agent_draft",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "review_pending"
+      },
+      {
+        "field_id": "fld_unit_learning_goal",
+        "field_key": "unit_learning_goal",
+        "label": "单元学习目标",
+        "teacher_label": "学完学生会什么、懂什么、能表达什么",
+        "field_order": 5,
+        "required": true,
+        "source_policy": "teacher_confirm_or_agent_draft",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "review_pending"
+      },
+      {
+        "field_id": "fld_performance_task",
+        "field_key": "performance_task",
+        "label": "单元表现性任务",
+        "teacher_label": "学生最后要完成什么作品 / 展示 / 项目",
+        "field_order": 6,
+        "required": true,
+        "source_policy": "teacher_confirm_or_agent_draft",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "review_pending"
+      },
+      {
+        "field_id": "fld_task_assessment_points",
+        "field_key": "task_assessment_points",
+        "label": "单元任务评估要点",
+        "teacher_label": "怎么判断学生完成得好不好",
+        "field_order": 7,
+        "required": true,
+        "source_policy": "teacher_confirm_or_agent_draft",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "review_pending"
+      },
+      {
+        "field_id": "fld_learning_stage",
+        "field_key": "learning_stage",
+        "label": "学习阶段",
+        "teacher_label": "单元推进到哪一步",
+        "field_order": 8,
+        "required": true,
+        "source_policy": "teacher_confirm_or_agent_draft",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "review_pending"
+      },
+      {
+        "field_id": "fld_learning_task",
+        "field_key": "learning_task",
+        "label": "学习任务",
+        "teacher_label": "每一步学生要完成什么",
+        "field_order": 9,
+        "required": true,
+        "source_policy": "teacher_confirm_or_agent_draft",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "review_pending"
+      },
+      {
+        "field_id": "fld_guiding_question",
+        "field_key": "guiding_question",
+        "label": "小问题",
+        "teacher_label": "这一阶段用什么问题引导学生思考",
+        "field_order": 10,
+        "required": false,
+        "source_policy": "agent_draft_allowed",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "editable_in_personal_clone"
+      },
+      {
+        "field_id": "fld_learning_activity",
+        "field_key": "learning_activity",
+        "label": "学习活动",
+        "teacher_label": "课堂上具体做什么",
+        "field_order": 11,
+        "required": true,
+        "source_policy": "teacher_confirm_or_agent_draft",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "review_pending"
+      },
+      {
+        "field_id": "fld_learning_assessment",
+        "field_key": "learning_assessment",
+        "label": "学习评价",
+        "teacher_label": "这一阶段怎么看学生学得怎么样",
+        "field_order": 12,
+        "required": true,
+        "source_policy": "teacher_confirm_or_agent_draft",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "review_pending"
+      },
+      {
+        "field_id": "fld_context_scaffold",
+        "field_key": "context_scaffold",
+        "label": "情境支架",
+        "teacher_label": "这节课用什么情境把学生带进去",
+        "field_order": 13,
+        "required": false,
+        "source_policy": "agent_draft_allowed",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "editable_in_personal_clone"
+      },
+      {
+        "field_id": "fld_task_scaffold",
+        "field_key": "task_scaffold",
+        "label": "任务支架",
+        "teacher_label": "学生完成任务时需要哪些步骤提示",
+        "field_order": 14,
+        "required": false,
+        "source_policy": "agent_draft_allowed",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "editable_in_personal_clone"
+      },
+      {
+        "field_id": "fld_resource_scaffold",
+        "field_key": "resource_scaffold",
+        "label": "资源支架",
+        "teacher_label": "学生需要看什么、用什么材料或资源",
+        "field_order": 15,
+        "required": false,
+        "source_policy": "agent_draft_allowed",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "editable_in_personal_clone"
+      },
+      {
+        "field_id": "fld_strategy_scaffold",
+        "field_key": "strategy_scaffold",
+        "label": "策略支架",
+        "teacher_label": "学生遇到困难时，老师给什么方法",
+        "field_order": 16,
+        "required": false,
+        "source_policy": "agent_draft_allowed",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "editable_in_personal_clone"
+      },
+      {
+        "field_id": "fld_learning_sheet",
+        "field_key": "learning_sheet",
+        "label": "学习单",
+        "teacher_label": "学生需要填写或记录什么",
+        "field_order": 17,
+        "required": false,
+        "source_policy": "agent_draft_allowed",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "editable_in_personal_clone"
+      },
+      {
+        "field_id": "fld_assessment_scaffold",
+        "field_key": "assessment_scaffold",
+        "label": "评价支架",
+        "teacher_label": "学生怎么知道自己做得怎么样",
+        "field_order": 18,
+        "required": false,
+        "source_policy": "agent_draft_allowed",
+        "review_required": true,
+        "generation_allowed": true,
+        "locked_by_admin": false,
+        "risk_level": "low",
+        "display_status": "editable_in_personal_clone"
+      }
+    ],
+    "permission_hints": [
+      {
+        "role_id": "beginner_user",
+        "can_view": true,
+        "can_use_now": false,
+        "can_clone": false,
+        "can_edit_personal": false,
+        "can_submit_patch": false,
+        "can_publish_now": false,
+        "can_activate_now": false
+      },
+      {
+        "role_id": "intermediate_user",
+        "can_view": true,
+        "can_use_now": false,
+        "can_clone": false,
+        "can_edit_personal": false,
+        "can_submit_patch": false,
+        "can_publish_now": false,
+        "can_activate_now": false
+      },
+      {
+        "role_id": "advanced_user",
+        "can_view": true,
+        "can_use_now": false,
+        "can_clone": true,
+        "can_edit_personal": true,
+        "can_submit_patch": true,
+        "can_publish_now": false,
+        "can_activate_now": false
+      },
+      {
+        "role_id": "administrator",
+        "can_view": true,
+        "can_use_now": false,
+        "can_clone": true,
+        "can_edit_personal": true,
+        "can_submit_patch": true,
+        "can_publish_now": false,
+        "can_activate_now": false
+      }
+    ],
+    "action_registry": [
+      {
+        "action_id": "view_scheme",
+        "action_label": "查看字段方案",
+        "allowed_roles": [
+          "beginner_user",
+          "intermediate_user",
+          "advanced_user",
+          "administrator"
+        ],
+        "action_state": "enabled_for_preview",
+        "requires_future_gate": false,
+        "creates_active_scheme": false,
+        "writes_store": false
+      },
+      {
+        "action_id": "compare_scheme",
+        "action_label": "比较字段方案",
+        "allowed_roles": [
+          "beginner_user",
+          "intermediate_user",
+          "advanced_user",
+          "administrator"
+        ],
+        "action_state": "enabled_for_preview",
+        "requires_future_gate": false,
+        "creates_active_scheme": false,
+        "writes_store": false
+      },
+      {
+        "action_id": "clone_as_personal_draft",
+        "action_label": "复制为个人草稿",
+        "allowed_roles": [
+          "advanced_user",
+          "administrator"
+        ],
+        "action_state": "enabled_for_preview",
+        "requires_future_gate": false,
+        "creates_active_scheme": false,
+        "writes_store": false
+      },
+      {
+        "action_id": "revise_personal_scheme",
+        "action_label": "修改个人方案",
+        "allowed_roles": [
+          "advanced_user",
+          "administrator"
+        ],
+        "action_state": "enabled_for_preview",
+        "requires_future_gate": false,
+        "creates_active_scheme": false,
+        "writes_store": false
+      },
+      {
+        "action_id": "submit_patch_candidate",
+        "action_label": "提交字段修改候选",
+        "allowed_roles": [
+          "advanced_user",
+          "administrator"
+        ],
+        "action_state": "enabled_for_preview",
+        "requires_future_gate": false,
+        "creates_active_scheme": false,
+        "writes_store": false
+      },
+      {
+        "action_id": "accept_personal_revision",
+        "action_label": "采纳个人修改",
+        "allowed_roles": [
+          "advanced_user"
+        ],
+        "action_state": "enabled_for_preview",
+        "requires_future_gate": false,
+        "creates_active_scheme": false,
+        "writes_store": false
+      },
+      {
+        "action_id": "reject_patch_candidate",
+        "action_label": "拒绝字段修改候选",
+        "allowed_roles": [
+          "advanced_user",
+          "administrator"
+        ],
+        "action_state": "enabled_for_preview",
+        "requires_future_gate": false,
+        "creates_active_scheme": false,
+        "writes_store": false
+      },
+      {
+        "action_id": "hold_for_more_evidence",
+        "action_label": "暂存等待更多证据",
+        "allowed_roles": [
+          "advanced_user",
+          "administrator"
+        ],
+        "action_state": "enabled_for_preview",
+        "requires_future_gate": false,
+        "creates_active_scheme": false,
+        "writes_store": false
+      },
+      {
+        "action_id": "submit_to_admin_review",
+        "action_label": "提交管理员审核",
+        "allowed_roles": [
+          "advanced_user",
+          "administrator"
+        ],
+        "action_state": "enabled_for_preview",
+        "requires_future_gate": false,
+        "creates_active_scheme": false,
+        "writes_store": false
+      },
+      {
+        "action_id": "admin_publish_candidate",
+        "action_label": "发布为平台候选",
+        "allowed_roles": [
+          "administrator"
+        ],
+        "action_state": "future_gate_only",
+        "requires_future_gate": true,
+        "creates_active_scheme": false,
+        "writes_store": false
+      },
+      {
+        "action_id": "admin_activate_candidate",
+        "action_label": "激活字段方案",
+        "allowed_roles": [
+          "administrator"
+        ],
+        "action_state": "future_gate_only",
+        "requires_future_gate": true,
+        "creates_active_scheme": false,
+        "writes_store": false
+      },
+      {
+        "action_id": "admin_lock_field",
+        "action_label": "锁定字段",
+        "allowed_roles": [
+          "administrator"
+        ],
+        "action_state": "future_gate_only",
+        "requires_future_gate": true,
+        "creates_active_scheme": false,
+        "writes_store": false
+      },
+      {
+        "action_id": "admin_deprecate_scheme",
+        "action_label": "停用字段方案",
+        "allowed_roles": [
+          "administrator"
+        ],
+        "action_state": "future_gate_only",
+        "requires_future_gate": true,
+        "creates_active_scheme": false,
+        "writes_store": false
+      },
+      {
+        "action_id": "admin_rollback_scheme",
+        "action_label": "回滚字段方案",
+        "allowed_roles": [
+          "administrator"
+        ],
+        "action_state": "future_gate_only",
+        "requires_future_gate": true,
+        "creates_active_scheme": false,
+        "writes_store": false
+      }
+    ],
+    "risk_notices": [
+      {
+        "risk_id": "fixture_not_active",
+        "risk_level": "info",
+        "message": "当前字段方案仍是 review_pending fixture，不是 active 字段方案。",
+        "blocking": false
+      },
+      {
+        "risk_id": "publish_requires_future_gate",
+        "risk_level": "warning",
+        "message": "发布、激活、锁定、停用、回滚动作仅定义为 future gate，不允许在 0956F 执行。",
+        "blocking": true
+      },
+      {
+        "risk_id": "generation_not_connected",
+        "risk_level": "info",
+        "message": "该预览不接生成链，不注入 provider context，不写字段方案库。",
+        "blocking": false
+      }
+    ],
+    "boundary": {
+      "review_workspace_ui_implemented": false,
+      "review_workspace_apply_performed": false,
+      "active_field_scheme_created": false,
+      "field_scheme_store_written": false,
+      "provider_context_injection": false,
+      "provider_called": false,
+      "workbench_modified": false,
+      "backend_modified": false,
+      "endpoint_created": false,
+      "admin_publish_performed": false,
+      "admin_activation_performed": false
+    }
+  },
+  "preview_boundary": {
+    "readonly_preview_apply_performed": true,
+    "review_workspace_ui_implemented": false,
+    "active_field_scheme_created": false,
+    "active_field_scheme_modified": false,
+    "field_scheme_store_written": false,
+    "database_write": false,
+    "retrieval_enabled": false,
+    "provider_context_injection": false,
+    "provider_called": false,
+    "workbench_modified": false,
+    "frontend_modified": false,
+    "backend_modified": false,
+    "runtime_modified": false,
+    "endpoint_created": false,
+    "server_modified": false,
+    "feishu_read": false,
+    "feishu_write": false,
+    "student_data_read": false,
+    "classroom_log_read": false,
+    "env_secret_read": false,
+    "formal_scoring": false,
+    "formal_export": false,
+    "automatic_self_upgrade_active": false,
+    "draft_field_auto_promoted": false,
+    "admin_publish_performed": false,
+    "admin_activation_performed": false
+  }
+}

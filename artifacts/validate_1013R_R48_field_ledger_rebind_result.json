@@ -1,0 +1,26 @@
+{
+  "stage": "1013R_R48_FIELD_LEDGER_RECOVERY_AND_PAGE_REBIND",
+  "status": "PASS",
+  "errors": [],
+  "summary": {
+    "canonical_field_count": 12,
+    "legacy_field_count": 18,
+    "status_counts": {
+      "renamed": 6,
+      "rendered": 5,
+      "missing": 1
+    },
+    "missing": [
+      "material_requests"
+    ],
+    "orphan_ui": [],
+    "result_file": "artifacts\\validate_1013R_R48_field_ledger_rebind_result.json"
+  },
+  "artifacts": {
+    "ledger": "artifacts\\prep_room_recovered_field_ledger_1013R_R48.json",
+    "diff": "artifacts\\prep_room_current_page_field_diff_1013R_R48.json",
+    "edit_bridge": "artifacts\\prep_room_field_to_edit_card_bridge_1013R_R48.json",
+    "tool_bridge": "artifacts\\prep_room_field_to_tool_intent_bridge_1013R_R48.json",
+    "report": "artifacts\\prep_room_field_rebind_decision_report_1013R_R48.md"
+  }
+}
